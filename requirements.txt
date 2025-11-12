@@ -1,0 +1,5 @@
+# jkbms monitor
+# Minimal dependencies - using Python stdlib where possible
+
+# Required for serial port support (optional if only using TCP)
+pyserial>=3.0
