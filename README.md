@@ -16,7 +16,7 @@ The monitor connects via TCP (e.g., from a Tasmota RS485-to-TCP bridge) or direc
 
 ## Requirements
 
-- Python 3.6+
+- Python 3.7+
 - `pyserial` package (required for serial port support): `pip install pyserial`
 - TCP connections use stdlib only (no additional dependencies)
 
@@ -68,7 +68,7 @@ To monitor existing communication between batteries on the RS485-2 bus, connect 
 1. **RS485-to-USB Adapter** (for direct serial connection):
    - Connect the RS485 adapter's A+ and B- terminals to the corresponding A+ and B- lines on the RS485-2 bus
    - The adapter acts as a passive listener and does not interfere with battery communication
-   - Use the serial connection format: `serial:/dev/ttyUSB0:9600`
+   - Use the serial connection format: `serial:/dev/ttyUSB0:115200`
 
 2. **RS485-to-TCP Converter** (for network connection):
    - Connect the converter's RS485 terminals (A+, B-) to the RS485-2 bus
@@ -79,7 +79,7 @@ To monitor existing communication between batteries on the RS485-2 bus, connect 
 - Connect in **parallel** to the existing bus - do not break the connection between batteries
 - The monitor listens passively and does not send commands to the batteries
 - Ensure proper RS485 termination if you're at the end of the bus
-- Typical RS485-2 settings: 9600 baud, 8N1 (8 data bits, no parity, 1 stop bit)
+- Typical RS485-2 settings: 115200 baud, 8N1 (8 data bits, no parity, 1 stop bit)
 
 ## Usage
 
@@ -94,7 +94,7 @@ python3 jkbms_monitor.py tcp:192.168.1.20:505
 ### Serial Port Connection
 
 ```bash
-python3 jkbms_monitor.py serial:/dev/ttyUSB0:9600
+python3 jkbms_monitor.py serial:/dev/ttyUSB0:115200
 ```
 
 ### Options

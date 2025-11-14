@@ -215,11 +215,11 @@ def parse_data_frame(data: bytes) -> Optional[dict]:
 
 
 def parse_connection_string(conn_str: str) -> Tuple[str, ...]:
-    """Parse connection string format: tcp:host:port or serial:/dev/ttyUSB0:9600"""
+    """Parse connection string format: tcp:host:port or serial:/dev/ttyUSB0:115200"""
     parts = conn_str.split(':')
     
     if len(parts) < 2:
-        raise ValueError(f"Invalid connection string format: {conn_str}. Expected 'tcp:host:port' or 'serial:/dev/ttyUSB0:9600'")
+        raise ValueError(f"Invalid connection string format: {conn_str}. Expected 'tcp:host:port' or 'serial:/dev/ttyUSB0:115200'")
     
     conn_type = parts[0].lower()
     
@@ -234,9 +234,9 @@ def parse_connection_string(conn_str: str) -> Tuple[str, ...]:
     
     elif conn_type == 'serial':
         if len(parts) < 2:
-            raise ValueError(f"Invalid serial connection string: {conn_str}. Expected 'serial:/dev/ttyUSB0:9600'")
+            raise ValueError(f"Invalid serial connection string: {conn_str}. Expected 'serial:/dev/ttyUSB0:115200'")
         device = parts[1]
-        baudrate = 9600  # default
+        baudrate = 115200  # default
         if len(parts) >= 3:
             try:
                 baudrate = int(parts[2])
@@ -484,7 +484,7 @@ def main():
         epilog='''
 Examples:
   %(prog)s tcp:192.168.1.20:505
-  %(prog)s serial:/dev/ttyUSB0:9600
+  %(prog)s serial:/dev/ttyUSB0:115200
   %(prog)s serial:/dev/ttyUSB0
   %(prog)s tcp:192.168.1.20:505 --debug --pretty
         ''',
@@ -492,7 +492,7 @@ Examples:
     )
     parser.add_argument('connection',
                         metavar='CONNECTION',
-                        help='Connection string: tcp:host:port or serial:/dev/ttyUSB0:9600')
+                        help='Connection string: tcp:host:port or serial:/dev/ttyUSB0:115200')
     parser.add_argument('--debug', action='store_true', help='Enable debug output')
     parser.add_argument('--pretty', action='store_true', help='Pretty print JSON output')
     
